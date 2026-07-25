@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A&A Lanches - Catálogo Virtual</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Ionicons for beautiful UI icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <header id="header">
+      <div class="header-content container">
+        <div class="logo-area">
+          <img src="assets/logo.png" alt="A&A Lanches Logo" class="brand-logo" />
+          <h1 class="brand-name">A&A Lanches</h1>
+        </div>
+        <div class="cart-icon-btn" id="cart-icon-btn">
+          <ion-icon name="cart-outline"></ion-icon>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="app" class="container">
+      <!-- Category Tabs -->
+      <nav class="category-nav" id="category-nav">
+        <!-- Generated via JS -->
+      </nav>
+
+      <!-- Products Grid -->
+      <section id="products-container">
+        <!-- Generated via JS -->
+      </section>
+    </main>
+
+    <!-- Customization Modal (Drawer) -->
+    <div id="config-modal" class="modal-overlay hidden">
+      <div class="modal-content product-config">
+        <div class="modal-header">
+          <h2 id="config-product-name">Configurar Lanche</h2>
+          <button id="close-config-btn" class="close-btn"><ion-icon name="close-outline"></ion-icon></button>
+        </div>
+        <div class="modal-body">
+          <div class="config-section">
+            <h3>Adicionais</h3>
+            <div id="extras-list" class="extras-grid">
+              <!-- Extras generated via JS -->
+            </div>
+          </div>
+          
+          <div class="config-section">
+            <label for="observation-field">Observações</label>
+            <textarea id="observation-field" placeholder="Ex: Sem cebola, ponto da carne, etc..." maxlength="200"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="confirm-item-btn" class="btn-primary">
+            <span>Adicionar ao Carrinho</span>
+            <span id="config-total">R$ 0,00</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Bottom Bar -->
+    <div id="floating-cart" class="floating-cart hidden">
+      <button id="view-cart-btn" class="btn-primary">
+        <span class="btn-text">Ver Carrinho</span>
+        <span class="btn-total" id="floating-total">R$ 0,00</span>
+      </button>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="cart-modal" class="modal-overlay hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Seu Pedido</h2>
+          <button id="close-modal-btn" class="close-btn"><ion-icon name="close-outline"></ion-icon></button>
+        </div>
+        <div class="modal-body">
+          <div id="cart-items-list" class="cart-items-list">
+            <!-- Items generated via JS -->
+          </div>
+          
+          <div class="cart-summary">
+            <div class="summary-line">
+              <span>Total</span>
+              <span id="modal-total" class="total-price">R$ 0,00</span>
+            </div>
+          </div>
+
+          <div class="checkout-form">
+            <div class="form-group">
+              <label for="customer-name">Seu Nome</label>
+              <input type="text" id="customer-name" placeholder="Como podemos te chamar?">
+            </div>
+
+            <div class="form-group">
+              <label>Opção de Entrega</label>
+              <div class="delivery-toggle">
+                <button type="button" class="toggle-btn active" data-value="Retirada">Retirada</button>
+                <button type="button" class="toggle-btn" data-value="Delivery">Delivery</button>
+              </div>
+            </div>
+
+            <div id="address-container" class="form-group hidden">
+              <label for="customer-address">Endereço Completo</label>
+              <textarea id="customer-address" placeholder="Rua, número, bairro e referências..."></textarea>
+              <p class="field-hint"><ion-icon name="information-circle-outline"></ion-icon> O valor da entrega varia por região.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="payment-method">Forma de Pagamento</label>
+              <div class="select-wrapper">
+                <select id="payment-method">
+                  <option value="Pix">Pix</option>
+                  <option value="Cartão de Crédito ou Débito">Cartão de Crédito ou Débito</option>
+                  <option value="Dinheiro">Dinheiro</option>
+                </select>
+                <ion-icon name="chevron-down-outline"></ion-icon>
+              </div>
+            </div>
+
+            <div id="change-container" class="form-group hidden">
+              <label for="need-change">Troco para quanto?</label>
+              <input type="text" id="need-change" placeholder="Ex: R$ 50,00">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="send-order-btn" class="btn-success">
+            <ion-icon name="logo-whatsapp"></ion-icon>
+            <span>Enviar Pedido</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
